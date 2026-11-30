@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Validate skills/<id>/SKILL.md against skills.json.
 
-Stdlib only. Checks YAML frontmatter, index membership, a line cap, a
-configurable banned-phrase list, and py_compile on skill scripts.
+Stdlib only. Checks YAML frontmatter, index membership, a line cap,
+generic secret and private-path patterns, and py_compile on skill scripts.
+
+Optional comma-separated phrases in the SKILLS_BANNED_EXTRA environment
+variable are also banned. An unset or empty value adds nothing.
 """
 
 from __future__ import annotations
@@ -20,15 +23,23 @@ SKILLS_DIR = ROOT / "skills"
 INDEX_PATH = ROOT / "skills.json"
 MAX_LINES = 300
 
-# Phrases that must not appear in a published skill. Extend this tuple to
-# block secrets, internal project names, private paths, or tool calls.
-BANNED = (
+# Generic blocks only. Project-specific phrases belong in SKILLS_BANNED_EXTRA,
+# not in this file.
+BANNED_SUBSTRINGS = (
     "get_skill(",
-    "UEFNMCP_PORTAL_KEY",
-    "bizanator@",
-    "BMON-",
-    "EROS",
+    "_PORTAL_KEY",
+    "API_KEY=",
+    "Bearer ",
 )
+
+# Local part, then a domain with a dot. example.com (and its subdomains)
+# are the documentation exception.
+EMAIL_RE = re.compile(
+    r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?![A-Za-z0-9.-])"
+)
+
+# C:\Users\<name>, including extra backslashes as stored in source text.
+WINDOWS_PROFILE_RE = re.compile(r"C:\\+Users\\+[^\s\\/\"']+", re.IGNORECASE)
 
 # verse-authoring is published CC BY 4.0 text and stays byte-for-byte.
 # It predates the YAML frontmatter convention, so a missing block is
@@ -86,10 +97,32 @@ def line_count(text: str) -> int:
     return len(text.splitlines())
 
 
+def extra_banned() -> list[str]:
+    """Phrases from SKILLS_BANNED_EXTRA. Missing or blank means none."""
+    raw = os.environ.get("SKILLS_BANNED_EXTRA", "")
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
+def _example_domain(domain: str) -> bool:
+    host = domain.lower().rstrip(".")
+    return host == "example.com" or host.endswith(".example.com")
+
+
 def check_banned(rel: str, text: str, errors: list[str]) -> None:
-    for phrase in BANNED:
+    for phrase in BANNED_SUBSTRINGS:
         if phrase in text:
             errors.append(f"{rel}: banned phrase {phrase!r}")
+    for match in EMAIL_RE.finditer(text):
+        if _example_domain(match.group(1)):
+            continue
+        errors.append(f"{rel}: email address {match.group(0)!r}")
+    for match in WINDOWS_PROFILE_RE.finditer(text):
+        errors.append(f"{rel}: Windows user-profile path {match.group(0)!r}")
+    # Do not print extra phrases. They may be private and this log is public.
+    for phrase in extra_banned():
+        if phrase and phrase in text:
+            errors.append(f"{rel}: matches SKILLS_BANNED_EXTRA")
+            break
 
 
 def compile_scripts(folder: Path, errors: list[str]) -> None:
