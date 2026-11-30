@@ -50,6 +50,8 @@ Skill text under `skills/` is CC BY 4.0, the same as Verse Authoring, unless thi
 | `verse-authoring` | Drop-in rules that make agent-written UEFN Verse compile. | [https://verseisland.com/guides/writing-verse-that-compiles](https://verseisland.com/guides/writing-verse-that-compiles) | [`skills/verse-authoring/SKILL.md`](skills/verse-authoring/SKILL.md) |
 | `uefn-upload-moderation-gate` | Stop re-uploading a project while Epic moderation has rejected an asset in it. | [https://verseisland.com/guides/uefn-upload-moderation-gate](https://verseisland.com/guides/uefn-upload-moderation-gate) | [`skills/uefn-upload-moderation-gate/SKILL.md`](skills/uefn-upload-moderation-gate/SKILL.md) |
 | `uefn-asset-validation` | Check UEFN textures (and basic mesh settings) before launch or upload. | [https://verseisland.com/guides/uefn-asset-validation](https://verseisland.com/guides/uefn-asset-validation) | [`skills/uefn-asset-validation/SKILL.md`](skills/uefn-asset-validation/SKILL.md) |
+| `uefn-performance-audit` | Measure island memory with the 100,000-unit bar, Project Size, a Memory Snapshot, Spatial Profiler, and Timing Insights. | [https://verseisland.com/guides/measuring-island-memory](https://verseisland.com/guides/measuring-island-memory) | [`skills/uefn-performance-audit/SKILL.md`](skills/uefn-performance-audit/SKILL.md) |
+| `uefn-epic-update-troubleshooting` | When a Fortnite or UEFN update will not finish on Windows, Verify is the repair. | [https://verseisland.com/guides/fortnite-uefn-update-will-not-install](https://verseisland.com/guides/fortnite-uefn-update-will-not-install) | [`skills/uefn-epic-update-troubleshooting/SKILL.md`](skills/uefn-epic-update-troubleshooting/SKILL.md) |
 
 ---
 

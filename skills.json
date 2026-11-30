@@ -19,5 +19,19 @@
     "guide_slug": "uefn-asset-validation",
     "uefnmcp": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "uefn-performance-audit",
+    "title": "UEFN island memory and performance audit",
+    "guide_slug": "measuring-island-memory",
+    "uefnmcp": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "uefn-epic-update-troubleshooting",
+    "title": "Why a Fortnite or UEFN update will not install",
+    "guide_slug": "fortnite-uefn-update-will-not-install",
+    "uefnmcp": true,
+    "version": "1.0.0"
   }
 ]
