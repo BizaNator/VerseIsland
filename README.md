@@ -39,6 +39,20 @@ every example verified on the live UEFN compiler.
 
 ---
 
+## Free agent skills
+
+Standalone skills you can drop into an agent. Each one lives at `skills/<id>/SKILL.md`, with an optional `skills/<id>/scripts/` folder beside it. The index of record is [`skills.json`](skills.json).
+
+Skill text under `skills/` is CC BY 4.0, the same as Verse Authoring, unless this repo says otherwise. Attribute Verse Island (verseisland.com). Scripts under `skills/*/scripts/` are Apache-2.0, the same license as the rest of this repository.
+
+| Skill | What it does | Guide | File |
+|---|---|---|---|
+| `verse-authoring` | Drop-in rules that make agent-written UEFN Verse compile. | [https://verseisland.com/guides/writing-verse-that-compiles](https://verseisland.com/guides/writing-verse-that-compiles) | [`skills/verse-authoring/SKILL.md`](skills/verse-authoring/SKILL.md) |
+| `uefn-upload-moderation-gate` | Stop re-uploading a project while Epic moderation has rejected an asset in it. | [https://verseisland.com/guides/uefn-upload-moderation-gate](https://verseisland.com/guides/uefn-upload-moderation-gate) | [`skills/uefn-upload-moderation-gate/SKILL.md`](skills/uefn-upload-moderation-gate/SKILL.md) |
+| `uefn-asset-validation` | Check UEFN textures (and basic mesh settings) before launch or upload. | [https://verseisland.com/guides/uefn-asset-validation](https://verseisland.com/guides/uefn-asset-validation) | [`skills/uefn-asset-validation/SKILL.md`](skills/uefn-asset-validation/SKILL.md) |
+
+---
+
 <div align="center">
 
 ## 🌴 Verse Island
@@ -63,3 +77,5 @@ Created by **BizaNator**
 
 - GitHub Issues: [Report bugs](https://github.com/BizaNator/VerseIsland/issues)
 - Discord: [BrainDeadGuild](https://BrainDeadGuild.com/discord)
+
+More free skills and the full hosted UEFN agent service at https://uefnmcp.com

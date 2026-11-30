@@ -1,0 +1,23 @@
+[
+  {
+    "id": "verse-authoring",
+    "title": "Verse Authoring Rules",
+    "guide_slug": "writing-verse-that-compiles",
+    "uefnmcp": false,
+    "version": "1.0.0"
+  },
+  {
+    "id": "uefn-upload-moderation-gate",
+    "title": "UEFN upload moderation gate",
+    "guide_slug": "uefn-upload-moderation-gate",
+    "uefnmcp": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "uefn-asset-validation",
+    "title": "UEFN asset validation",
+    "guide_slug": "uefn-asset-validation",
+    "uefnmcp": true,
+    "version": "1.0.0"
+  }
+]
