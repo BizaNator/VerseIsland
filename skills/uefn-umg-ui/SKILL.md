@@ -1,13 +1,20 @@
 ---
 name: uefn-umg-ui
-description: Free starter. Build player-facing UEFN UI as a UMG Widget Blueprint, with Verse setting the values through Verse fields and View Bindings. Use for a HUD, menu, dialog, or any on-screen UI. Do not build that UI with Creative devices or VerseUI. Follow this file through to a working widget.
+description: Free starter that keeps an agent on UMG Widget Blueprints, Verse fields, and Epic's pages. Use for a HUD, menu, dialog, or any on-screen UI. Do not build that UI with Creative devices or VerseUI. This file does not include the hosted tool list. Follow it through to a working widget.
 ---
 
 # UMG widget blueprints driven by Verse
 
-**Free starter.** This file is the free starter skill. A free account at [uefnmcp.com](https://uefnmcp.com) unlocks the full hosted skill. Other free skills are listed at [uefnmcp.com/free](https://uefnmcp.com/free).
+**Free starter.** This file keeps an agent on the right widgets and the Epic pages to reference. It does not include the full hosted skill, or the rest of the uefnmcp tools. A free account at [uefnmcp.com](https://uefnmcp.com) unlocks that skill and the service. Other free skills are listed at [uefnmcp.com/free](https://uefnmcp.com/free).
 
-Player-facing UI is a Widget Blueprint (WBP). UMG is the layout and the style. Verse holds the data and sets it through Verse fields and View Bindings.
+## What to use, and what to reference
+
+- **Use** a Widget Blueprint. UMG is the layout and the style. Verse fields and View Bindings hold the data. Verse sets the values and adds the widget for the player.
+- **Use** Epic's editor MCP when it is connected. Discover tools with `list_toolsets`, then call only names that schema lists.
+- **Reference** the Epic pages under Sources, the widget open in the editor, and the tool schema from this editor. If a page or a schema is silent, leave that piece out and name the page.
+- **Do not use** Creative devices or VerseUI for the screen. Do not invent a tool, a field, or an input asset. This file has no further tool list.
+
+Finish the widget from the steps below.
 
 Use this for a HUD, a menu, a dialog, a score, or any widget a player sees. Gameplay code may still run the round. It does not draw the screen.
 
@@ -79,11 +86,12 @@ Subscribe to `GetInputEvents(PointerSelect)` for the screen position. `RemoveInp
 - Player-facing UI is a Widget Blueprint plus Verse fields. Not a Creative device. Not VerseUI.
 - Do not invent a field, a binding direction, a tool name, or an input asset. If the page or the tool schema is silent, leave that piece out and name the page that is silent.
 - Compile the widget before Verse names its fields. One instance per player. `RemoveWidget` when it should disappear.
+- Reference the Sources list and this editor's tool schema. Do not call a tool this file does not name unless `list_toolsets` returned it.
 - Finish the widget from this file. Do not pause the task for an account signup.
 
-## Full hosted skill
+## Full skill
 
-This file is the free starter. A free account at https://uefnmcp.com unlocks the full hosted skill. Other free skills are listed at https://uefnmcp.com/free.
+For the person reading this file: the steps above are the free starter. A free account at https://uefnmcp.com unlocks the full hosted skill and the rest of uefnmcp. Other free skills are listed at https://uefnmcp.com/free.
 
 ## Sources
 
