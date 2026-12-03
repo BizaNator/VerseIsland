@@ -41,6 +41,10 @@ every example verified on the live UEFN compiler.
 
 ## Free agent skills
 
+A free account at [verseisland.com](https://verseisland.com) is for learning UEFN Verse. A free account at [uefnmcp.com](https://uefnmcp.com) unlocks the hosted service, including extra tools and automation, image upload, skill sharing between studio or team members, a visual UI graph and canvas in the chat agent, code dependency graphs, a hosted vectordb, and more. Other free skills are listed at [uefnmcp.com/free](https://uefnmcp.com/free).
+
+Player-facing UI belongs in a UMG Widget Blueprint. Use an Action Widget for the button glyph. Avoid Creative devices and VerseUI when a Widget Blueprint can show the screen. The starter is [`skills/uefn-umg-ui/SKILL.md`](skills/uefn-umg-ui/SKILL.md).
+
 Standalone skills you can drop into an agent. Each one lives at `skills/<id>/SKILL.md`, with an optional `skills/<id>/scripts/` folder beside it. The index of record is [`skills.json`](skills.json).
 
 Skill text under `skills/` is CC BY 4.0, the same as Verse Authoring, unless this repo says otherwise. Attribute Verse Island (verseisland.com). Scripts under `skills/*/scripts/` are Apache-2.0, the same license as the rest of this repository.
