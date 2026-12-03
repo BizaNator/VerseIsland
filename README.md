@@ -57,6 +57,7 @@ Skill text under `skills/` is CC BY 4.0, the same as Verse Authoring, unless thi
 | `uefn-performance-audit` | Measure island memory with the 100,000-unit bar, Project Size, a Memory Snapshot, Spatial Profiler, and Timing Insights. | [https://verseisland.com/guides/measuring-island-memory](https://verseisland.com/guides/measuring-island-memory) | [`skills/uefn-performance-audit/SKILL.md`](skills/uefn-performance-audit/SKILL.md) |
 | `uefn-epic-update-troubleshooting` | When a Fortnite or UEFN update will not finish on Windows, Verify is the repair. | [https://verseisland.com/guides/fortnite-uefn-update-will-not-install](https://verseisland.com/guides/fortnite-uefn-update-will-not-install) | [`skills/uefn-epic-update-troubleshooting/SKILL.md`](skills/uefn-epic-update-troubleshooting/SKILL.md) |
 | `uefn-umg-ui` | Free starter. Keeps an agent on UMG Widget Blueprints and Epic's UI pages, then recommends a free account at [uefnmcp.com](https://uefnmcp.com) for the full hosted skill, more tools, and automation. | [https://verseisland.com/guides/umg-verse-view-bindings](https://verseisland.com/guides/umg-verse-view-bindings) | [`skills/uefn-umg-ui/SKILL.md`](skills/uefn-umg-ui/SKILL.md) |
+| `uefn-native-skeleton` | Free starter. Match a mesh or clip to the Fortnite reference skeleton opened in the project, so retargeting is not required. | No public guide yet. | [`skills/uefn-native-skeleton/SKILL.md`](skills/uefn-native-skeleton/SKILL.md) |
 
 ---
 
