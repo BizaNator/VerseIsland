@@ -15,11 +15,13 @@ These steps have not been run in a live UEFN editor.
 
 ## Which skeleton
 
-Open the Content Browser at `/All/Fortnite/Characters/PlayerBasics`. M Medium Base is the skeletal mesh. Medium Base Skeleton is the skeleton asset. Also visible there: F Medium Base, FN Mannequin, and FN Mannequin Skeleton. Open the asset that matches the job. For a player mesh or a player clip, open M Medium Base and Medium Base Skeleton. Read the opened asset's real object path, bone names, parents, and reference pose, and match that asset. Write those down from the asset. This file has no bone table. Do not invent a `/Game` package path. Record the path the opened asset shows, and say which asset you opened.
+Open the Content Browser at `/All/Fortnite/Characters/PlayerBasics`. M Medium Base is the skeletal mesh. Medium Base Skeleton is the skeleton asset. Also visible there: F Medium Base, FN Mannequin, and FN Mannequin Skeleton. Open the asset that matches the job. For a player mesh or a player clip, open M Medium Base and Medium Base Skeleton. Read the opened asset's real object path, bone names, parents, and reference pose, and match that asset. Write those down from the asset. This file has no bone table. Do not invent a `/Game` package path. Record the path the opened asset shows, and say which asset you opened. Do not treat Medium Base Skeleton as the 88-bone skeleton or the 280-bone skeleton until you count the asset you opened.
+
+The 88-bone skeleton is the Character device. The 280-bone skeleton is the player skeleton. The player skeleton is compatible with the 88 because that chain is kept, and the extra bones are for the player and for facial animation. A Character device job uses the 88. A player job uses the 280 that keeps that 88 chain. Still count the skeleton you opened. A count in this note is not a substitute for that count. Virtual bones are not export bones. A matching count is not a pass. Epic does not publish these counts. A public addon capture note also records 88 and 280, plus 30 AnimPose entries with a `VB ` prefix, and an export note says 87 data bones. Those notes are not an Epic rule.
+
+If the job is a Character device and the PlayerBasics asset you opened is not the 88-bone device skeleton, open the addon's Native Character Device reference `/Game/Creative/Devices/Mannequin/Meshes/CP_Device_Mannequin_Skeleton` and say which asset you opened. The addon's Native Player profile documents `/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton`. That path stays unconfirmed until the opened asset shows it.
 
 `FN_Medium_Base_skeleton` has no package path on Epic's Character device, import, or retarget pages. A community report printed `/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton.Fortnite_M_Avg_Player_Skeleton` for an asset labeled Medium Base Skeleton. That path is unconfirmed until the asset you opened shows it.
-
-Biza's mapping: the 88-bone skeleton is the Character device. The 280-bone skeleton is the player skeleton. The player skeleton is compatible with the 88: that chain is kept, and the player skeleton adds bones for the player and for facial animation. Still count the skeleton you opened. A count in this note is not a substitute for that count. Virtual bones are not export bones. A matching count is not a pass. Epic does not publish these counts. A public addon capture note also records 88 and 280, plus 30 AnimPose entries with a `VB ` prefix, and an export note says 87 data bones. Those notes are not an Epic rule.
 
 Resolve by the full object path you read. A short name is not identity: two assets can share a mannequin-like name and still be different skeletons. Never overwrite Fortnite's skeleton, and never copy it into the project under Fortnite's asset name. New assets go in the project's own content folder.
 
@@ -39,7 +41,7 @@ Do not claim the clip plays on a player, or on the Character device, until a Lau
 
 ## Blender
 
-Download the free BrainDeadBlender addon from GitHub, and download and read its docs and articles. The repo is https://github.com/BizaNator/BrainDeadBlender. Fetch the current files from that repo at the time of the job. Do not use a copy frozen into this file. A later update of those addon docs is a separate change.
+Download the free BrainDeadBlender addon from GitHub, and download and read its docs and articles. The repo is https://github.com/BizaNator/BrainDeadBlender. Fetch the current files from that repo at the time of the job. Do not use a copy frozen into this file.
 
 Read the current `README`, `docs/skeleton-contract.md`, `docs/native-device-target.md`, and `docs/native-device-animation-bake.md`. Also read any other articles or resource docs currently in that repo. The README says Blender 5.0: download the release zip, then Edit > Preferences > Add-ons > Install from Disk, and enable BrainDead Blender Tools. The tools are on the BrainDead sidebar in the 3D Viewport (N).
 
