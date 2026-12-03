@@ -33,5 +33,12 @@
     "guide_slug": "fortnite-uefn-update-will-not-install",
     "uefnmcp": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "uefn-umg-ui",
+    "title": "UMG widget blueprints driven by Verse",
+    "guide_slug": "umg-verse-view-bindings",
+    "uefnmcp": true,
+    "version": "1.0.0"
   }
 ]
