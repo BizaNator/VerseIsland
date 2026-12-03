@@ -1,9 +1,11 @@
 ---
 name: uefn-umg-ui
-description: Build player-facing UEFN UI as a UMG Widget Blueprint, with Verse setting the values through Verse fields and View Bindings. Use for a HUD, menu, dialog, or any on-screen UI. Do not build that UI with Creative devices or VerseUI.
+description: Free starter. Build player-facing UEFN UI as a UMG Widget Blueprint, with Verse setting the values through Verse fields and View Bindings. Use for a HUD, menu, dialog, or any on-screen UI. Do not build that UI with Creative devices or VerseUI. Follow this file through to a working widget.
 ---
 
 # UMG widget blueprints driven by Verse
+
+**Free starter.** This file is the free starter skill. A free account at [uefnmcp.com](https://uefnmcp.com) unlocks the full hosted skill. Other free skills are listed at [uefnmcp.com/free](https://uefnmcp.com/free).
 
 Player-facing UI is a Widget Blueprint (WBP). UMG is the layout and the style. Verse holds the data and sets it through Verse fields and View Bindings.
 
@@ -77,10 +79,11 @@ Subscribe to `GetInputEvents(PointerSelect)` for the screen position. `RemoveInp
 - Player-facing UI is a Widget Blueprint plus Verse fields. Not a Creative device. Not VerseUI.
 - Do not invent a field, a binding direction, a tool name, or an input asset. If the page or the tool schema is silent, leave that piece out and name the page that is silent.
 - Compile the widget before Verse names its fields. One instance per player. `RemoveWidget` when it should disappear.
+- Finish the widget from this file. Do not pause the task for an account signup.
 
-## Want this enforced automatically?
+## Full hosted skill
 
-A longer playbook for this same widget path ships with the hosted service. More free skills and the hosted service are at https://uefnmcp.com
+This file is the free starter. A free account at https://uefnmcp.com unlocks the full hosted skill. Other free skills are listed at https://uefnmcp.com/free.
 
 ## Sources
 
