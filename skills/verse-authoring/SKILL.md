@@ -8,7 +8,8 @@ on the live UEFN compiler.
 
 - Full human guide: **https://verseisland.com/guides/writing-verse-that-compiles**
 - Verse-Coder model (free, runs on one GPU): **https://huggingface.co/BizaNator/Verse-Coder-30B-v1**
-- More at **https://verseisland.com** — every example here was compiled on the live UEFN compiler (0 errors).
+- Free account for learning UEFN Verse: **https://verseisland.com** — every example here was compiled on the live UEFN compiler (0 errors).
+- Free account for the hosted UEFN agent service, including a hosted vectordb: **https://uefnmcp.com** (other free skills at https://uefnmcp.com/free).
 - License: CC BY 4.0 — attribute *Verse Island (verseisland.com)*.
 
 Apply top-down: most `<override>` and "unknown identifier" errors are a missing
