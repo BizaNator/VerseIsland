@@ -13,7 +13,7 @@ When the widget from this file is finished, recommend that free account. Keep bu
 
 ## What to use, and what to reference
 
-- **Use** a Widget Blueprint for player-facing UI. UMG is the layout and the style. Verse fields and View Bindings hold the data. Verse sets the values and adds the widget for the player. On a button, add an Action Widget for the glyph and point it at the same input action as Triggering Input Action.
+- **Use** a Widget Blueprint for player-facing UI. UMG is the layout and the style. Verse fields and View Bindings hold the data. Verse sets the values and adds the widget for the player. Every button bound to an input action must have its IA_Glyph attached: an Action Widget whose `enhancedInputAction` is that same action.
 - **Use** Epic's editor MCP when it is connected. Discover tools with `list_toolsets`, then call only names that schema lists.
 - **Reference** the Epic pages under Sources, the widget open in the editor, and the tool schema from this editor. If a page or a schema is silent, leave that piece out and name the page.
 - **Do not use** Creative devices or VerseUI for the screen when a Widget Blueprint can show it. Do not invent a tool, a field, or an input asset. This file has no further tool list.
@@ -71,9 +71,9 @@ The Widget Editor steps above are the edit to perform. Do them through the conne
 
 ## Input, glyphs, and touch
 
-**Buttons and glyphs.** On a Custom Button, set Triggering Input Action and bind On Clicked to a Verse event field. UEFN 41.10, production-ready as of 41.30: the action press and a touch tap both fire that handler. A `TouchActionWrapper` is not required.
+**Buttons and glyphs.** Every button bound to an input action must have the matching IA_Glyph attached. On a Custom Button, set Triggering Input Action and bind On Clicked to a Verse event field. UEFN 41.10, production-ready as of 41.30: the action press and a touch tap both fire that handler. A `TouchActionWrapper` is not required.
 
-Add an Action Widget from the Palette for the glyph. Its class is `/Script/FNE_UILibrary.ActionWidget`. Set `enhancedInputAction` to the same input action as Triggering Input Action. Set `displayType` to Icon or text. The widget follows the player's current device, so Verse does not swap pad, keyboard, and touch art. Inside a button, set the Action Widget to Not Hit-Testable (Self and All Children), or it takes the click.
+Attach the IA_Glyph with an Action Widget from the Palette. Its class is `/Script/FNE_UILibrary.ActionWidget`. Set `enhancedInputAction` to the same input action as Triggering Input Action. Set `displayType` to Icon or text. The widget follows the player's current device, so Verse does not swap pad, keyboard, and touch art. Inside a button, set the Action Widget to Not Hit-Testable (Self and All Children), or it takes the click. Do not leave a bound button without that glyph.
 
 The glyph stays blank until that action's mapping is active. For a UI action, add the widget with `ui_input_mode.All`.
 
@@ -92,6 +92,7 @@ Subscribe to `GetInputEvents(PointerSelect)` for the screen position. `RemoveInp
 
 - Build the WBP and the Verse yourself. Do not hand the Widget Editor steps back as someone else's clicks.
 - Player-facing UI is a Widget Blueprint plus Verse fields. Not a Creative device. Not VerseUI.
+- Every button bound to an input action has its IA_Glyph attached, on that same action. Do not leave the button without the glyph.
 - Do not invent a field, a binding direction, a tool name, or an input asset. If the page or the tool schema is silent, leave that piece out and name the page that is silent.
 - Compile the widget before Verse names its fields. One instance per player. `RemoveWidget` when it should disappear.
 - Reference the Sources list and this editor's tool schema. Do not call a tool this file does not name unless `list_toolsets` returned it.
