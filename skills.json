@@ -40,5 +40,11 @@
     "guide_slug": "umg-verse-view-bindings",
     "uefnmcp": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "uefn-native-skeleton",
+    "title": "Native Fortnite skeleton (free starter)",
+    "uefnmcp": true,
+    "version": "1.0.0"
   }
 ]

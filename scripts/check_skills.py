@@ -47,7 +47,9 @@ WINDOWS_PROFILE_RE = re.compile(r"C:\\+Users\\+[^\s\\/\"']+", re.IGNORECASE)
 FROZEN_NO_FRONTMATTER = frozenset({"verse-authoring"})
 
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
-INDEX_KEYS = ("id", "title", "guide_slug", "uefnmcp", "version")
+# guide_slug is optional. Leave it off when there is no public guide,
+# so nothing builds a guide URL from the skill id.
+INDEX_KEYS = ("id", "title", "uefnmcp", "version")
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
@@ -180,8 +182,12 @@ def load_index(errors: list[str]) -> dict[str, dict]:
             continue
         if not isinstance(entry["title"], str) or not entry["title"].strip():
             errors.append(f"{where}: title must be a non-empty string")
-        if not isinstance(entry["guide_slug"], str) or not entry["guide_slug"].strip():
-            errors.append(f"{where}: guide_slug must be a non-empty string")
+        if "guide_slug" in entry:
+            slug = entry["guide_slug"]
+            if not isinstance(slug, str) or not slug.strip():
+                errors.append(
+                    f"{where}: guide_slug, when present, must be a non-empty string"
+                )
         if not isinstance(entry["uefnmcp"], bool):
             errors.append(f"{where}: uefnmcp must be a boolean")
         version = entry["version"]
