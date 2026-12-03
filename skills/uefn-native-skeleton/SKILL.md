@@ -15,22 +15,15 @@ These steps have not been run in a live UEFN editor.
 
 ## Which skeleton
 
-`FN_Medium_Base_skeleton` has no package path on Epic's Character device, import, or retarget pages, and that exact string is not in the public BrainDeadBlender repo. Do not invent a path for it. In this project's Content Browser, search that name and the editor labels "M Medium Base", "Medium Base Skeleton", and Character Basics. Open the asset you find. Read its object path, every bone name, each parent, and the reference pose, and match that asset. Write those names, parents, and rest transforms down from the asset. This file has no bone table. Record the path you opened.
+Open the Content Browser at `/All/Fortnite/Characters/PlayerBasics`. M Medium Base is the skeletal mesh. Medium Base Skeleton is the skeleton asset. Also visible there: F Medium Base, FN Mannequin, and FN Mannequin Skeleton. Open the asset that matches the job. For a player mesh or a player clip, open M Medium Base and Medium Base Skeleton. Read the opened asset's real object path, bone names, parents, and reference pose, and match that asset. Write those down from the asset. This file has no bone table. Do not invent a `/Game` package path. Record the path the opened asset shows, and say which asset you opened.
 
-A community report named an FN asset "Medium Base Skeleton" under `/All/Fortnite/Characters/PlayerBasics` and printed the object path `/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton.Fortnite_M_Avg_Player_Skeleton`. That report is not an Epic document. The addon's Native Player profile uses the package path before the dot. Confirm either string by opening the asset.
+`FN_Medium_Base_skeleton` has no package path on Epic's Character device, import, or retarget pages. A community report printed `/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton.Fortnite_M_Avg_Player_Skeleton` for an asset labeled Medium Base Skeleton. That path is unconfirmed until the asset you opened shows it.
 
-If that name is not in the project, open one of the two skeletons the public addon uses, and say which one you opened:
+Biza's mapping: the 88-bone skeleton is the Character device. The 280-bone skeleton is the player skeleton. The player skeleton is compatible with the 88: that chain is kept, and the player skeleton adds bones for the player and for facial animation. Still count the skeleton you opened. A count in this note is not a substitute for that count. Virtual bones are not export bones. A matching count is not a pass. Epic does not publish these counts. A public addon capture note also records 88 and 280, plus 30 AnimPose entries with a `VB ` prefix, and an export note says 87 data bones. Those notes are not an Epic rule.
 
-- Character device: `/Game/Creative/Devices/Mannequin/Meshes/CP_Device_Mannequin_Skeleton`. This is the addon's Native Character Device profile. Epic's Character device page does not publish this path.
-- Player: `/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton`. This is the addon's Native Player profile. The addon does not publish a separate female path. If the browser shows a different player skeleton, open that asset instead and record its path.
+Resolve by the full object path you read. A short name is not identity: two assets can share a mannequin-like name and still be different skeletons. Never overwrite Fortnite's skeleton, and never copy it into the project under Fortnite's asset name. New assets go in the project's own content folder.
 
-These are two skeletons. A Character device job uses the device skeleton. A player job uses the player skeleton. Do not treat one as a stand-in for the other.
-
-Resolve by the full object path. A short name is not identity: two assets can share a mannequin-like name and still be different skeletons. Never overwrite Fortnite's skeleton, and never copy it into the project under Fortnite's asset name. New assets go in the project's own content folder.
-
-Epic does not publish bone counts. A public capture note records 88 hierarchy entries for the Device path and 280 BoneTree entries for the Player path, and says the player's last 30 AnimPose entries use a `VB ` prefix. The addon's export note also says 87 data bones for the Device rig. Count the skeleton you opened. Virtual bones are not export bones. A matching count is not a pass.
-
-Epic does not publish a player height, a Manny height, or rest-pose joint angles. Public addon scripts do not agree on a height, so do not copy a height or an A-pose or T-pose angle from them. Measure the opened reference pose and record it with the asset path: pelvis height, head height, and the joint rotations you read. Epic's retarget page says the target should be roughly the same size as the source and start in the same pose. It names `IK_FN_Mannequin` and, in the Animation Starter template, `FN_Mannequin` and an `FN_Mannequin_TPose` sequence used when two poses do not already match. That page is the retarget path. This file matches the reference so that path is not required.
+Epic does not publish a player height, a Manny height, or rest-pose joint angles. Do not invent one, and do not copy a height from an addon script. Measure the opened reference pose and record it with the asset path: pelvis height, head height, and the joint rotations you read. Epic's retarget page says the target should be roughly the same size as the source and start in the same pose. It names `IK_FN_Mannequin` and, in the Animation Starter template, `FN_Mannequin` and an `FN_Mannequin_TPose` sequence used when two poses do not already match. That page is the retarget path. This file matches the reference so that path is not required.
 
 ## What has to match
 
@@ -46,15 +39,13 @@ Do not claim the clip plays on a player, or on the Character device, until a Lau
 
 ## Blender
 
-Use the free addon at https://github.com/BizaNator/BrainDeadBlender. Its README says Blender 5.0: download the release zip, then Edit > Preferences > Add-ons > Install from Disk, and enable BrainDead Blender Tools. The tools are on the BrainDead sidebar in the 3D Viewport (N).
+Download the free BrainDeadBlender addon from GitHub, and download and read its docs and articles. The repo is https://github.com/BizaNator/BrainDeadBlender. Fetch the current files from that repo at the time of the job. Do not use a copy frozen into this file. A later update of those addon docs is a separate change.
 
-The reference FBX is not in the addon. Supply the capture of the skeleton you opened, identified by that asset path and the file hash. If the provenance path or hash does not match the asset you opened, stop and recapture. Do not point a native profile at a Fab mannequin file.
+Read the current `README`, `docs/skeleton-contract.md`, `docs/native-device-target.md`, and `docs/native-device-animation-bake.md`. Also read any other articles or resource docs currently in that repo. The README says Blender 5.0: download the release zip, then Edit > Preferences > Add-ons > Install from Disk, and enable BrainDead Blender Tools. The tools are on the BrainDead sidebar in the 3D Viewport (N).
 
-Read these docs in that repo, and use the panels they describe:
+Finish the skeleton match from this file even if that download fails. Do not wait on the download.
 
-- `docs/skeleton-contract.md`
-- `docs/native-device-target.md`
-- `docs/native-device-animation-bake.md`
+The reference FBX is not in the addon. Supply the capture of the skeleton you opened, identified by the object path you read and the file hash. If the provenance path or hash does not match the asset you opened, stop and recapture. Do not point a native profile at a Fab mannequin file. Use an addon profile only when its path is the path the opened asset showed.
 
 On the BrainDead sidebar:
 
